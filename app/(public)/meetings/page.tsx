@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { auth } from "@/auth";
 import { Suspense } from "react";
 import MeetingCard from "@/components/MeetingCard";
 import MeetingSearch from "@/components/MeetingSearch";
@@ -11,6 +13,7 @@ export default async function MeetingsPage({
 }: {
   searchParams: Promise<{ query?: string; page?: string }>;
 }) {
+  const session = await auth();
   const params = await searchParams;
   const query = typeof params.query === "string" ? params.query.trim() : "";
   const requested = Number(params.page || "1");
@@ -22,7 +25,12 @@ export default async function MeetingsPage({
   return (
     <main>
       <h1 className="mb-4 text-3xl font-bold">Sacrament Meetings</h1>
-      <Suspense fallback={<p>Loading search...</p>}>
+      {session?.user && (
+  <Link href="/meetings/new" className="mb-4 inline-block rounded bg-blue-700 px-4 py-2 text-white">
+    New Meeting
+  </Link>
+)}
+<Suspense fallback={<p>Loading search...</p>}>
         <MeetingSearch />
       </Suspense>
 

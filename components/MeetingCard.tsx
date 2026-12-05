@@ -1,3 +1,5 @@
+﻿import { auth } from "@/auth";
+import MeetingActions from "@/components/MeetingActions";
 import Link from "next/link";
 import { SacramentMeeting } from "@/lib/types";
 
@@ -5,7 +7,8 @@ interface MeetingCardProps {
   meeting: SacramentMeeting;
 }
 
-export default function MeetingCard({ meeting }: MeetingCardProps) {
+export default async function MeetingCard({ meeting }: MeetingCardProps) {
+  const session = await auth();
   const formattedDate = new Date(
     `${meeting.date}T12:00:00`
   ).toLocaleDateString("en-US", {
@@ -35,6 +38,7 @@ export default function MeetingCard({ meeting }: MeetingCardProps) {
       >
         View Meeting
       </Link>
+    {session?.user && <MeetingActions id={meeting.id} />}
     </article>
   );
 }

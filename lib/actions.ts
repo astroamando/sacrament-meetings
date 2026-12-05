@@ -13,17 +13,17 @@ import {
 import type { SacramentMeeting, MeetingType } from "@/lib/types";
 
 const schema = z.object({
-  date: z.iso.date(),
+  date: z.iso.date("Please enter a valid meeting date."),
   meetingType: z.enum(["testimony", "regular", "stake", "general"]),
   presiding: z.string().trim().min(1, "Presiding officer is required"),
   conducting: z.string().trim().min(1, "Conducting officer is required"),
   openingPrayer: z.string().trim().min(1, "Opening prayer is required"),
   closingPrayer: z.string().trim().min(1, "Closing prayer is required"),
-  openingHymnNumber: z.coerce.number<number>().int().positive(),
+  openingHymnNumber: z.coerce.number<number>().int("Enter a whole number.").positive("Enter a hymn number greater than zero."),
   openingHymnTitle: z.string().trim().min(1, "Opening hymn title is required"),
-  sacramentHymnNumber: z.coerce.number<number>().int().positive(),
+  sacramentHymnNumber: z.coerce.number<number>().int("Enter a whole number.").positive("Enter a hymn number greater than zero."),
   sacramentHymnTitle: z.string().trim().min(1, "Sacrament hymn title is required"),
-  closingHymnNumber: z.coerce.number<number>().int().positive(),
+  closingHymnNumber: z.coerce.number<number>().int("Enter a whole number.").positive("Enter a hymn number greater than zero."),
   closingHymnTitle: z.string().trim().min(1, "Closing hymn title is required"),
   announcements: z.string(),
   speakers: z.string(),

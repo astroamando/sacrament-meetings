@@ -29,7 +29,7 @@ export default function MeetingForm({ meeting }: { meeting?: SacramentMeeting })
       <div>
         <label htmlFor="meetingType" className="block font-semibold">Meeting type</label>
         <select id="meetingType" name="meetingType" defaultValue={meeting?.meetingType ?? "regular"} className="w-full rounded border p-2">
-          <option value="regular">Regular</option><option value="testimony">Testimony</option><option value="stake">Stake</option><option value="general">General conference</option>
+          <option value="regular">Regular</option><option value="testimony">Testimony</option><option value="stake">Stake</option><option value="general">General conference</option><option value="special">Special</option>
         </select>
       </div>
       {fields.map(field => (
@@ -40,7 +40,7 @@ export default function MeetingForm({ meeting }: { meeting?: SacramentMeeting })
             aria-invalid={Boolean(state.errors?.[field.name])}
             aria-describedby={state.errors?.[field.name] ? `${field.name}-error` : undefined}
             className="w-full rounded border p-2" />
-          {state.errors?.[field.name] && <p id={`${field.name}-error`} className="text-red-700">{state.errors[field.name].join(", ")}</p>}
+          {state.errors?.[field.name] && <p aria-live="polite" id={`${field.name}-error`} className="text-red-700">{state.errors[field.name].join(", ")}</p>}
         </div>
       ))}
       <div><label htmlFor="announcements" className="block font-semibold">Announcements (one per line)</label>
